@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "DevConnect API (Lab 01 - Group A)",
+    "_postman_id": "d4e8c9a1-3b2f-4c8d-9e1a-7f6b5c4d3e2a",
+    "description": "Postman collection for verifying Developer, Project, and Skill modules of the DevConnect API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Skills",
+      "item": [
+        {
+          "name": "Create Skill",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Java\",\n  \"category\": \"Backend\",\n  \"description\": \"Core Java and Spring Boot development\"\n}"
+            },
+            "url": "{{baseUrl}}/api/skills"
+          }
+        },
+        {
+          "name": "List Skills",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/skills"
+          }
+        },
+        {
+          "name": "Get Skill by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/skills/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vikram Purohit\",\n  \"email\": \"vikram@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Backend Java and Spring Boot developer\",\n  \"yearsOfExperience\": 2,\n  \"githubUsername\": \"VikramPurohit358\",\n  \"linkedinUrl\": \"https://linkedin.com/in/vikrampurohit\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/developers"
+          }
+        },
+        {
+          "name": "Create Developer (Duplicate Conflict 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate Dev\",\n  \"email\": \"vikram@example.com\",\n  \"phoneNumber\": \"+919876543210\"\n}"
+            },
+            "url": "{{baseUrl}}/api/developers"
+          }
+        },
+        {
+          "name": "List Developers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/developers"
+          }
+        },
+        {
+          "name": "Get Developer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/developers/1"
+          }
+        },
+        {
+          "name": "Get Developer by Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/developers/9999"
+          }
+        },
+        {
+          "name": "Search Developers by Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/developers/search?skill=java"
+          }
+        },
+        {
+          "name": "Search Developers by Nonmatching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/developers/search?skill=rust"
+          }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Vikram Purohit\",\n  \"email\": \"vikram.updated@example.com\",\n  \"phoneNumber\": \"+919876543210\",\n  \"bio\": \"Full-stack and Spring Boot developer\",\n  \"yearsOfExperience\": 3,\n  \"githubUsername\": \"VikramPurohit358\",\n  \"linkedinUrl\": \"https://linkedin.com/in/vikrampurohit\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"Docker\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/developers/1"
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bio\": \"Updated bio only via PATCH\"\n}"
+            },
+            "url": "{{baseUrl}}/api/developers/1"
+          }
+        },
+        {
+          "name": "Delete Developer",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/developers/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Platform\",\n  \"description\": \"A collaborative platform for developers to discover projects and form teams.\",\n  \"ownerDeveloperId\": 1,\n  \"maxTeamSize\": 4,\n  \"deadline\": \"2027-06-30\",\n  \"repositoryUrl\": \"https://github.com/VikramPurohit358/DevConnect\",\n  \"requiredSkillIds\": [1]\n}"
+            },
+            "url": "{{baseUrl}}/api/projects"
+          }
+        },
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects"
+          }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/1"
+          }
+        },
+        {
+          "name": "Get Project by Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/9999"
+          }
+        },
+        {
+          "name": "Search Projects by Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/search?skill=java"
+          }
+        },
+        {
+          "name": "Search Projects by Nonmatching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/search?skill=elixir"
+          }
+        },
+        {
+          "name": "Get Projects by Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/projects/developers/1"
+          }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"DevConnect Platform v2\",\n  \"description\": \"Updated collaborative platform for developers to discover projects and form teams.\",\n  \"maxTeamSize\": 5,\n  \"deadline\": \"2027-09-30\",\n  \"repositoryUrl\": \"https://github.com/VikramPurohit358/DevConnect\",\n  \"status\": \"OPEN\",\n  \"requiredSkillIds\": [1]\n}"
+            },
+            "url": "{{baseUrl}}/api/projects/1"
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maxTeamSize\": 6\n}"
+            },
+            "url": "{{baseUrl}}/api/projects/1"
+          }
+        },
+        {
+          "name": "Apply to Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"applicantDeveloperId\": 2,\n  \"applicationMessage\": \"Would love to contribute to the backend APIs.\"\n}"
+            },
+            "url": "{{baseUrl}}/api/projects/1/apply"
+          }
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/projects/1"
+          }
+        }
+      ]
+    }
+  ]
+}
